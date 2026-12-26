@@ -3,6 +3,7 @@ const json = (data, status=200) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
 });
 const makeId = () => crypto.randomUUID();
+const safeImageUrl = value => { const raw=String(value||"").trim(); if(!raw)return ""; try { const u=new URL(raw); return u.protocol==="https:" ? raw.slice(0,1000) : null; } catch { return null; } };
 const slugify = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 160);
 
@@ -29,7 +30,7 @@ export async function onRequestPatch({ request, params, env, data }) {
   const content = body.content === undefined ? current.content : String(body.content);
   const categoryId = body.category_id === undefined ? current.category_id : (body.category_id || null);
   const status = body.status === undefined ? current.status : body.status;
-  const image = body.featured_image_url === undefined ? current.featured_image_url : String(body.featured_image_url).slice(0,1000);
+  const image = body.featured_image_url === undefined ? current.featured_image_url : safeImageUrl(body.featured_image_url);\n  if (image === null) return json({ok:false,error:"URL gambar harus menggunakan HTTPS yang valid."},400);
   const seoTitle = body.seo_title === undefined ? current.seo_title : String(body.seo_title).slice(0,180);
   const seoDescription = body.seo_description === undefined ? current.seo_description : String(body.seo_description).slice(0,320);
 
