@@ -50,7 +50,7 @@ export async function onRequestPost({ request, env, data }) {
   const seoDescription = String(body.seo_description || "").slice(0,320);
   try {
     await env.IK_DB.batch([
-      env.IK_DB.prepare(`undefined`).bind(articleId,title,slug,excerpt,content,categoryId,status,image,"Redaksi",seoTitle,seoDescription,now,now,now),
+      env.IK_DB.prepare(`INSERT INTO articles(id,title,slug,excerpt,content,category_id,status,featured_image_url,author_name,seo_title,seo_description,published_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(articleId,title,slug,excerpt,content,categoryId,status,image,"Redaksi",seoTitle,seoDescription,status==="published"?now:null,now,now),
       env.IK_DB.prepare("INSERT INTO article_revisions(id,article_id,title,content,saved_at) VALUES(?,?,?,?,?)").bind(id(),articleId,title,content,now),
       env.IK_DB.prepare("INSERT INTO audit_logs(id,actor_email,action,entity_type,entity_id,details,created_at) VALUES(?,?,?,?,?,?,?)")
         .bind(id(),data.adminEmail,"article.create","article",articleId,JSON.stringify({status,slug}),now)
