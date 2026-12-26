@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://info-kuliah-indonesia.pages.dev/sitemap.xml
