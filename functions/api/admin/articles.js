@@ -34,7 +34,7 @@ export async function onRequestPost({ request, env, data }) {
   const content = String(body.content || "");
   const excerpt = String(body.excerpt || "").trim();
   const categoryId = body.category_id ? String(body.category_id) : null;
-  const status = ["draft","review"].includes(body.status) ? body.status : "draft";
+  const status = ["draft","review","published"].includes(body.status) ? body.status : "draft";
   const slug = slugify(body.slug || title);
   if (title.length < 5 || title.length > 180) return json({ok:false,error:"Judul harus 5–180 karakter."},400);
   if (!slug) return json({ok:false,error:"Slug tidak valid."},400);
@@ -50,8 +50,7 @@ export async function onRequestPost({ request, env, data }) {
   const seoDescription = String(body.seo_description || "").slice(0,320);
   try {
     await env.IK_DB.batch([
-      env.IK_DB.prepare(`INSERT INTO articles(id,title,slug,excerpt,content,category_id,status,featured_image_url,author_name,seo_title,seo_description,created_at,updated_at)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(articleId,title,slug,excerpt,content,categoryId,status,image,"Redaksi",seoTitle,seoDescription,now,now),
+      env.IK_DB.prepare(`undefined`).bind(articleId,title,slug,excerpt,content,categoryId,status,image,"Redaksi",seoTitle,seoDescription,now,now,now),
       env.IK_DB.prepare("INSERT INTO article_revisions(id,article_id,title,content,saved_at) VALUES(?,?,?,?,?)").bind(id(),articleId,title,content,now),
       env.IK_DB.prepare("INSERT INTO audit_logs(id,actor_email,action,entity_type,entity_id,details,created_at) VALUES(?,?,?,?,?,?,?)")
         .bind(id(),data.adminEmail,"article.create","article",articleId,JSON.stringify({status,slug}),now)
