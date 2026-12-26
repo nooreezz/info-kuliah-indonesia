@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Ganti https://info-kuliah-indonesia.pages.dev dengan domain final setelah deploy. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://info-kuliah-indonesia.pages.dev/</loc></url>
-  <url><loc>https://info-kuliah-indonesia.pages.dev/artikel/persiapan-kip-kuliah-2027.html</loc></url>
-  <url><loc>https://info-kuliah-indonesia.pages.dev/artikel/cek-data-dtsen-sebelum-daftar.html</loc></url>
-  <url><loc>https://info-kuliah-indonesia.pages.dev/artikel/persiapan-snbp-snbt.html</loc></url>
-  <url><loc>https://info-kuliah-indonesia.pages.dev/artikel/mencari-beasiswa-kuliah.html</loc></url>
-  <url><loc>https://info-kuliah-indonesia.pages.dev/artikel/memilih-kampus-dan-prodi.html</loc></url>
-  <url><loc>https://info-kuliah-indonesia.pages.dev/artikel/dokumen-persiapan-kuliah.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/kategori/kip-kuliah.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/kategori/beasiswa.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/kategori/snbp-snbt.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/kategori/kampus.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/kategori/tips-panduan.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/baca.html?slug=persiapan-kip-kuliah-2027</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/baca.html?slug=cek-data-dtsen-sebelum-daftar</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/baca.html?slug=persiapan-snbp-snbt</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/baca.html?slug=mencari-beasiswa-kuliah</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/baca.html?slug=memilih-kampus-dan-prodi</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/baca.html?slug=dokumen-persiapan-kuliah</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/tentang.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/kontak.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/privasi.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/disclaimer.html</loc></url>
+  <url><loc>https://info-kuliah-indonesia.pages.dev/afiliasi.html</loc></url>
 </urlset>
