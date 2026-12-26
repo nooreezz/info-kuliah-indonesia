@@ -1,26 +1,30 @@
 # Backend CMS — Info Kuliah Indonesia
 
-Fondasi CMS menggunakan Cloudflare Workers + D1.
+CMS menggunakan Cloudflare Pages Functions dan D1.
 
-## Database
+## Infrastruktur
+- Pages project: `info-kuliah-indonesia`
+- GitHub: `nooreezz/info-kuliah-indonesia`
 - D1 database: `info-kuliah-indonesia`
 - Database ID: `b937bb84-14ba-4edc-a319-14f55c39cd90`
-- Lokasi utama: APAC
-- Migration awal: `migrations/0001_cms_schema.sql`
+- Binding yang digunakan Functions: `IK_DB`
 
-## Struktur data
-- `categories`: kategori artikel
-- `articles`: artikel, slug, isi, SEO, dan status draft/review/published/archived
-- `article_revisions`: riwayat perubahan konten
-- `audit_logs`: jejak tindakan admin
+## API admin
+Semua endpoint berada di `/api/admin/*` dan dilindungi oleh `functions/api/admin/_middleware.js`.
+- `GET /api/admin/articles` — daftar artikel dan kategori
+- `POST /api/admin/articles` — membuat draft atau artikel untuk review
+- `GET /api/admin/articles/:id` — detail dan daftar revisi
+- `PATCH /api/admin/articles/:id` — mengubah artikel dan status
 
-## Keamanan
-Dashboard pratinjau statis bukan CMS produksi dan tidak memiliki autentikasi.
-Worker API belum dipasang ke website publik. Sebelum endpoint tulis diaktifkan, wajib pasang autentikasi admin yang fail-closed, validasi input, pembatasan percobaan login, dan audit log. Jangan menaruh password atau token di file frontend/repository.
+Penghapusan permanen tidak disediakan; gunakan status `archived`.
+Akun admin yang diizinkan: `nurdinsuginooo@gmail.com`.
 
-## Tahap berikutnya
-1. Tentukan metode login admin yang aman.
-2. Pasang Worker API dan binding D1.
-3. Bangun editor artikel yang menyimpan ke database.
-4. Bangun alur review/publikasi dan render artikel publik.
-5. Uji akses publik, admin, dan keamanan sebelum digunakan.
+## Konfigurasi keamanan wajib
+Aktifkan Cloudflare Access terlebih dahulu, buat aplikasi Access untuk jalur admin/API dan policy Allow dengan email admin di atas. Setelah aplikasi dibuat, simpan dua nilai berikut sebagai environment variables pada Pages project (Production dan Preview):
+- `CF_ACCESS_TEAM_DOMAIN`: URL team Cloudflare Access, misalnya `https://nama-team.cloudflareaccess.com`
+- `CF_ACCESS_AUD`: AUD tag aplikasi Access.
+
+Middleware memverifikasi tanda tangan RS256 dari JWKS Cloudflare, issuer, audience, masa berlaku token, dan email. Jika konfigurasi belum ada, token tidak valid, atau email berbeda, API menolak permintaan. Jangan menghapus pemeriksaan ini atau menaruh password/token di frontend/repository.
+
+## Status
+Database dan lima kategori awal telah diverifikasi langsung di D1. API sudah ditambahkan ke repository. API belum dapat digunakan sampai binding D1 dan konfigurasi Access aktif. Dashboard pratinjau lama masih menyimpan draft di browser dan belum menjadi CMS produksi.
