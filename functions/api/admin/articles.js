@@ -3,6 +3,7 @@ const json = (data, status=200) => new Response(JSON.stringify(data), {
   headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
 });
 const id = () => crypto.randomUUID();
+const safeImageUrl = value => { const raw=String(value||"").trim(); if(!raw)return ""; try { const u=new URL(raw); return u.protocol==="https:" ? raw.slice(0,1000) : null; } catch { return null; } };
 const slugify = value => String(value || "").normalize("NFKD").toLowerCase()
   .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 160);
 
@@ -45,7 +46,7 @@ export async function onRequestPost({ request, env, data }) {
   }
   const articleId = id();
   const now = new Date().toISOString();
-  const image = String(body.featured_image_url || "").slice(0,1000);
+  const image = safeImageUrl(body.featured_image_url);\n  if (image === null) return json({ok:false,error:"URL gambar harus menggunakan HTTPS yang valid."},400);
   const seoTitle = String(body.seo_title || "").slice(0,180);
   const seoDescription = String(body.seo_description || "").slice(0,320);
   try {
