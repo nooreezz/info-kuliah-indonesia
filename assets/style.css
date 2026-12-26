@@ -3,3 +3,16 @@
 @media(max-width:850px){.hero-grid,.article-layout{grid-template-columns:1fr}.sidebar{position:static;grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:18px 22px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.nav.open{display:grid;gap:12px}.menu-btn{display:block}.header-inner{position:relative}.hero-main{padding:30px}}
 @media(max-width:560px){.cards,.split,.footer-grid{grid-template-columns:1fr}.hero{padding-top:25px}.hero-main{padding:26px 22px}.hero h1{font-size:34px}.section-head{align-items:start;flex-direction:column}.article{padding:21px}.topline .container{font-size:11px}.category-grid{grid-template-columns:repeat(2,1fr)}}
 .article-cover{display:block;width:100%;max-height:440px;object-fit:cover;border-radius:16px;margin:22px 0}.article-content{overflow-wrap:anywhere}.article-content p{margin:0 0 18px;line-height:1.85}
+
+.article-back{display:inline-block;font-size:13px;font-weight:750;margin:0 0 14px}
+.related-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);color:var(--navy)}
+.related-item:first-of-type{border-top:0}
+.related-item img{width:76px;height:62px;object-fit:cover;border-radius:9px}
+.related-item strong{display:block;font-size:13px;line-height:1.35}
+.related-item small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.article-pagination{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0;padding-top:18px;border-top:1px solid var(--line)}
+.article-pagination a{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--navy);font-size:13px;line-height:1.35}
+.article-pagination a.next{text-align:right}
+.article-pagination small{color:var(--muted);font-size:11px}
+.article-pagination strong{font-weight:750}
+@media(max-width:560px){.article-pagination{grid-template-columns:1fr}.article-pagination a.next{text-align:left}}
