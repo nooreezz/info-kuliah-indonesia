@@ -16,7 +16,7 @@ export async function onRequestPost({request,env}){
     file.type==="image/png"?signature[0]===0x89&&signature[1]===0x50&&signature[2]===0x4e&&signature[3]===0x47:
     signature[0]===0x52&&signature[1]===0x49&&signature[2]===0x46&&signature[3]===0x46&&signature[8]===0x57&&signature[9]===0x45&&signature[10]===0x42&&signature[11]===0x50;
   if(!valid)return json({ok:false,error:"Isi file tidak sesuai dengan format gambar."},415);
-  const key="articles/"+crypto.randomUUID()+"."+ext;
+  const key=crypto.randomUUID()+"."+ext;
   await env.IK_MEDIA.put(key,bytes,{httpMetadata:{contentType:file.type,cacheControl:"public, max-age=31536000, immutable"},customMetadata:{originalName:String(file.name||"image").slice(0,120)}});
-  return json({ok:true,key,url:"/api/media/"+key,name:String(file.name||"gambar").slice(0,120),size:file.size,type:file.type},201);
+  return json({ok:true,key,url:new URL("/api/media/"+key,request.url).toString(),name:String(file.name||"gambar").slice(0,120),size:file.size,type:file.type},201);
 }
