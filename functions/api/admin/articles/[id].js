@@ -30,7 +30,8 @@ export async function onRequestPatch({ request, params, env, data }) {
   const content = body.content === undefined ? current.content : String(body.content);
   const categoryId = body.category_id === undefined ? current.category_id : (body.category_id || null);
   const status = body.status === undefined ? current.status : body.status;
-  const image = body.featured_image_url === undefined ? current.featured_image_url : safeImageUrl(body.featured_image_url);\n  if (image === null) return json({ok:false,error:"URL gambar harus menggunakan HTTPS yang valid."},400);
+  const image = body.featured_image_url === undefined ? current.featured_image_url : safeImageUrl(body.featured_image_url);
+  if (image === null) return json({ok:false,error:"URL gambar harus menggunakan HTTPS yang valid."},400);
   const seoTitle = body.seo_title === undefined ? current.seo_title : String(body.seo_title).slice(0,180);
   const seoDescription = body.seo_description === undefined ? current.seo_description : String(body.seo_description).slice(0,320);
 
