@@ -46,7 +46,8 @@ export async function onRequestPost({ request, env, data }) {
   }
   const articleId = id();
   const now = new Date().toISOString();
-  const image = safeImageUrl(body.featured_image_url);\n  if (image === null) return json({ok:false,error:"URL gambar harus menggunakan HTTPS yang valid."},400);
+  const image = safeImageUrl(body.featured_image_url);
+  if (image === null) return json({ok:false,error:"URL gambar harus menggunakan HTTPS yang valid."},400);
   const seoTitle = String(body.seo_title || "").slice(0,180);
   const seoDescription = String(body.seo_description || "").slice(0,320);
   try {
